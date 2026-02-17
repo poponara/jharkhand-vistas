@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="referrer" content="no-referrer">
+    
+    <title>History & Culture - JharkhandVistas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">JharkhandVistas</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="waterfalls.html">Waterfalls</a></li>
+                <li><a href="culture.html">Culture</a></li>
+                <li><a href="book.html">Bookings</a></li>
+                <li><a href="admin.html">Admin Panel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="waterfalls-intro">
+        <h2>Heritage & Roots</h2>
+        <p>Dive into the ancient traditions, sacred temples, and vibrant history of the region.</p>
+    </section>
+
+    <section class="destinations">
+        
+        <div class="grid-container vintage-look">
+            
+            <div class="card reveal">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jagannath_Temple,_Ranchi.jpg?width=800" alt="Jagannath Temple, Ranchi">
+                <h3>Jagannath Temple</h3>
+                <p>Built in 1691, this majestic hilltop shrine in Ranchi is a stunning piece of local architectural history.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Temples_of_Maluti.JPG?width=800" alt="Maluti Temples">
+                <h3>Maluti Temples</h3>
+                <p>A cluster of 72 ancient terracotta temples in Dumka, beautifully depicting scenes from Hindu epics.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chhinnamastika_Temple_Rajrappa.jpg?width=800" alt="Chhinnamasta Temple">
+                <h3>Chhinnamasta Temple</h3>
+                <p>An ancient and highly revered Shakti Peeth located at the scenic confluence of the Bhairavi and Damodar rivers.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Jharkhand Tourism Management System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+
+</body>
+</html>

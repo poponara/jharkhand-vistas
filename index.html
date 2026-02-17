@@ -1,0 +1,170 @@
+<!<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jharkhand Tourism Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">JharkhandVistas</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="waterfalls.html">Waterfalls</a></li>
+                <li><a href="culture.html">Culture</a></li> <li><a href="book.html">Bookings</a></li>
+                <li><a href="admin.html">Admin Panel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+<div class="hero-collage">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Birsa_Munda_Statue_at_Naya_More.jpg?width=800" alt="Bhagwan Birsa Munda Statue">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Baidyanathdham.jpg?width=800" alt="Baidyanath Temple Deoghar">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Patratu_Valley.jpg?width=800" alt="Patratu Valley">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hundru_Falls,_Jharkhand,_India_4.jpg?width=800" alt="Hundru Falls">
+        </div>
+        
+      <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1>Discover the Soul of Jharkhand</h1>
+            <p>Experience the heritage, spirituality, and untouched beauty of our state.</p>
+            <a href="waterfalls.html" class="btn">Explore Packages</a>
+        </div>
+        
+    </section>
+
+    <section id="destinations" class="destinations">
+        <h2>Featured Destinations</h2>
+        
+        <div class="grid-container vintage-look">
+            
+            <div class="card reveal">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hundru_Falls,_Jharkhand,_India_4.jpg?width=800" alt="Hundru Falls">
+                <h3>Hundru Falls</h3>
+                <p>Witness the majestic 98-meter plunge of the Subarnarekha River.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Patratu_Valley.jpg?width=800" alt="Patratu Valley">
+                <h3>Patratu Valley</h3>
+                <p>Drive through the lush, winding roads and enjoy the serene dam views.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dassam_waterfall.jpg?width=800" alt="Dassam Falls">
+                <h3>Dassam Falls</h3>
+                <p>Experience the raw beauty of cascading waters in a natural paradise.</p>
+            </div>
+
+        </div>
+    </section>
+<div class="chat-bot-container">
+        <button class="chat-toggle" onclick="toggleChat()">💬 Chat with Us</button>
+        
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <h3>Jharkhand Guide AI</h3>
+                <button onclick="toggleChat()">✖</button>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="bot-msg">Johar! I am your virtual guide. How can I help you explore Jharkhand today?</div>
+            </div>
+            
+            <div class="chat-input-area">
+                <input type="text" id="user-input" placeholder="Ask about waterfalls, bookings..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 Jharkhand Tourism Management System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100; // How many pixels must be visible before animating
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        // Listen for the scroll event
+        window.addEventListener("scroll", reveal);
+        
+        // Trigger once on load in case elements are already in view
+        reveal();
+    </script>
+    <script>
+        // Opens and closes the chat window
+        function toggleChat() {
+            var chat = document.getElementById("chat-window");
+            chat.style.display = (chat.style.display === "flex") ? "none" : "flex";
+        }
+
+        // Handles sending the user's message
+        function sendMessage() {
+            var inputField = document.getElementById("user-input");
+            var message = inputField.value.trim();
+            if (message === "") return;
+
+            // Show user message
+            appendMessage(message, "user-msg");
+            inputField.value = "";
+
+            // Simulate the AI "thinking" for 0.6 seconds before replying
+            setTimeout(function() {
+                botReply(message.toLowerCase());
+            }, 600);
+        }
+
+        // Lets the user press "Enter" to send
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Adds the chat bubbles to the screen
+        function appendMessage(text, className) {
+            var chatBox = document.getElementById("chat-messages");
+            var msgDiv = document.createElement("div");
+            msgDiv.className = className;
+            msgDiv.innerText = text;
+            chatBox.appendChild(msgDiv);
+            chatBox.scrollTop = chatBox.scrollHeight; // Auto-scrolls to the bottom
+        }
+
+        // The AI's brain: Keyword matching logic
+        function botReply(text) {
+            let reply = "I'm still learning! Try asking me about 'waterfalls', 'booking', or 'Patratu'.";
+            
+            if (text.includes("waterfall") || text.includes("falls")) {
+                reply = "Jharkhand has amazing waterfalls! Hundru, Dassam, and Jonha are visitor favorites. Check out our Waterfalls page for more!";
+            } else if (text.includes("book") || text.includes("price") || text.includes("cost")) {
+                reply = "You can easily book a tour package through our Bookings tab! Prices vary based on the destination and group size.";
+            } else if (text.includes("patratu")) {
+                reply = "Patratu Valley is famous for its winding roads and scenic dam. It's a must-visit spot near Ranchi!";
+            } else if (text.includes("hi") || text.includes("hello") || text.includes("johar")) {
+                reply = "Johar! Welcome to JharkhandVistas. How can I assist your travel plans today?";
+            }
+
+            appendMessage(reply, "bot-msg");
+        }
+    </script>
+
+</body>
+</html>
